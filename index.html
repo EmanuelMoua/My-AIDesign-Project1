@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Field Guide</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+    :root {
+      --bg: #ffffff;
+      --surface: #f7f7f7;
+      --text-main: #111111;
+      --text-muted: #666666;
+      --text-light: #999999;
+      --border: #e5e5e5;
+      --accent: #4F6DF5;
+      --max-width: 1200px;
+      --section-spacing: 80px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text-main);
+      font-family: 'Inter', Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding-left: 40px;
+      padding-right: 40px;
+    }
+
+    section {
+      padding-top: var(--section-spacing);
+      padding-bottom: var(--section-spacing);
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    /* Typography */
+    h1 {
+      font-size: clamp(3rem, 6vw, 4.5rem);
+      letter-spacing: -0.04em;
+      line-height: 1.05;
+      font-weight: 500;
+      max-width: 800px;
+      margin-top: 24px;
+      margin-bottom: 24px;
+    }
+
+    h2 {
+      font-size: clamp(2rem, 4vw, 2.5rem);
+      letter-spacing: -0.03em;
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+    
+    h3 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 1.1rem;
+    }
+
+    .accent {
+      color: var(--accent);
+    }
+
+    .link-blue {
+      color: var(--accent);
+      font-weight: 500;
+      font-size: 1.05rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: opacity 0.2s;
+    }
+    .link-blue:hover {
+      opacity: 0.8;
+    }
+
+    .section-header {
+      margin-bottom: 24px;
+    }
+
+    .section-num {
+      font-family: ui-monospace, SFMono-Regular, monospace;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 8px;
+      letter-spacing: 0.05em;
+    }
+
+    .section-header-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 24px;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding-top: 96px;
+      padding-bottom: 80px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 40px;
+    }
+    
+    .hero-content {
+      flex: 1;
+      max-width: 650px;
+    }
+    
+    .hero-visual {
+      flex: 1;
+      display: flex;
+      justify-content: flex-end;
+    }
+    
+    /* Geometric Art (Swiss Aesthetic) */
+    .geo-art {
+      display: grid;
+      grid-template-columns: repeat(4, 72px);
+      grid-template-rows: repeat(3, 72px);
+    }
+
+    .geo-cell {
+      width: 100%;
+      height: 100%;
+      position: relative;
+    }
+
+    .shape {
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background-color: var(--accent);
+    }
+    
+    .shape.outline { background-color: transparent; border: 2px solid var(--accent); }
+    
+    .shape.circle { border-radius: 50%; }
+    .shape.square { border-radius: 0; }
+    .shape.quarter-tl { border-radius: 100% 0 0 0; }
+    .shape.quarter-tr { border-radius: 0 100% 0 0; }
+    .shape.quarter-br { border-radius: 0 0 100% 0; }
+    .shape.quarter-bl { border-radius: 0 0 0 100%; }
+    
+    .shape.half-top { height: 50%; border-radius: 100px 100px 0 0; }
+    .shape.half-bottom { height: 50%; top: 50%; border-radius: 0 0 100px 100px; }
+    .shape.half-left { width: 50%; border-radius: 100px 0 0 100px; }
+    .shape.half-right { width: 50%; left: 50%; border-radius: 0 100px 100px 0; }
+    
+    .shape.small-circle { width: 24px; height: 24px; top: calc(50% - 12px); left: calc(50% - 12px); border-radius: 50%; }
+    
+    .badge-primary {
+      background: var(--accent);
+      color: white;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 6px 10px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      display: inline-block;
+    }
+
+    .hero-sub {
+      font-size: 1.25rem;
+      color: var(--text-muted);
+      max-width: 600px;
+      margin-bottom: 24px;
+      line-height: 1.5;
+    }
+
+    .hero-links {
+      display: flex;
+      gap: 32px;
+    }
+
+    /* Same Prompt Section */
+    .prompt-block {
+      background: var(--surface);
+      padding: 32px 40px;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 4px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+      line-height: 1.7;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .mini-card {
+      border: 1px solid var(--border);
+      padding: 24px;
+      border-radius: 4px;
+    }
+
+    .mini-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-main);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+    
+    .mini-label span {
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    .quote-box {
+      background: var(--surface);
+      padding: 16px;
+      border-radius: 4px;
+      font-style: italic;
+      font-size: 0.95rem;
+      color: var(--text-main);
+    }
+
+    .caption {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      margin-top: 32px;
+    }
+
+    /* Task Section */
+    .task-card {
+      border: 1px solid var(--border);
+      padding: 24px;
+      border-radius: 4px;
+      background: #fff;
+      transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+      cursor: pointer;
+    }
+    
+    .task-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .task-card.active {
+      border-color: var(--accent);
+      box-shadow: 0 4px 20px rgba(79, 109, 245, 0.15);
+      transform: translateY(-2px);
+    }
+    
+    .task-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .task-card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin: 0;
+    }
+
+    /* Featured Comparison */
+    .feature-card {
+      border: 1px solid var(--border);
+      padding: 24px;
+      border-radius: 4px;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    
+    .feature-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .model-tag {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--text-main);
+      background: var(--surface);
+      padding: 6px 10px;
+      border-radius: 4px;
+      display: inline-table;
+      margin-bottom: 24px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      align-self: flex-start;
+    }
+
+    .behavior-bold {
+      font-size: 1.25rem;
+      font-weight: 500;
+      line-height: 1.4;
+      margin-bottom: 16px;
+      letter-spacing: -0.01em;
+    }
+
+    .strong-for {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    .tags {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+      margin-top: auto;
+    }
+
+    .tag {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 100px;
+    }
+
+    /* Detailed Comparison Grid */
+    .model-card-detailed {
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      display: flex;
+      flex-direction: column;
+      background: #fff;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    
+    .model-card-detailed:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .card-header {
+      padding: 16px 24px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      letter-spacing: 0.05em;
+    }
+    
+    .card-header span:first-child::before {
+      content: '';
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      background: var(--accent);
+      margin-right: 8px;
+    }
+
+    .card-body {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .card-title-area {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .card-model-name {
+      font-size: 1.5rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .card-sub-label {
+      font-size: 0.75rem;
+      color: var(--accent);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .content-area {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .area-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      font-weight: 600;
+      color: var(--text-light);
+      letter-spacing: 0.05em;
+    }
+
+    .area-text {
+      font-size: 0.95rem;
+      color: var(--text-main);
+    }
+    
+    .area-text.muted {
+      color: var(--text-muted);
+    }
+
+    /* Footer */
+    footer {
+      background: #1c212b;
+      color: #ffffff;
+      padding: 80px 0;
+    }
+
+    .footer-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 40px;
+    }
+
+    .footer-left {
+      display: flex;
+      flex-direction: column;
+      gap: 64px;
+    }
+
+    .footer-note-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .footer-note-primary {
+      color: #a3aab5;
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+    .footer-note-secondary {
+      color: #6f7887;
+      font-size: 0.9rem;
+    }
+
+    .footer-copy {
+      font-size: 0.8rem;
+      color: #6f7887;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .footer-logo {
+      width: 32px;
+      height: 32px;
+      border: 2px solid var(--accent);
+      display: inline-block;
+    }
+
+    @media (max-width: 900px) {
+      .hero {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .hero-visual {
+        width: 100%;
+        justify-content: flex-start;
+        margin-top: 40px;
+      }
+      .geo-art {
+        grid-template-columns: repeat(4, 60px);
+        grid-template-rows: repeat(3, 60px);
+      }
+      .grid-3, .section-header-flex {
+        grid-template-columns: 1fr;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 24px;
+      }
+      .footer-flex {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="page">
+    <section class="hero container">
+      <div class="hero-content">
+        <div class="badge-primary">FIELD RESEARCH</div>
+        <h1>More detailed AI isn't always more <span class="accent">useful.</span></h1>
+        <p class="hero-sub">A minimal, editorial-style comparison tool that shows how leading AI models behave — not just what they output.</p>
+        
+        <div class="hero-links">
+          <a href="about.html" class="link-blue">About / Process →</a>
+          <a href="#" class="link-blue">View methodology →</a>
+        </div>
+      </div>
+      
+      <div class="hero-visual">
+        <div class="geo-art">
+          <!-- Row 1 -->
+          <div class="geo-cell"><div class="shape quarter-tl" style="opacity: 0.8;"></div></div>
+          <div class="geo-cell"><div class="shape half-top" style="opacity: 0.3;"></div></div>
+          <div class="geo-cell"></div>
+          <div class="geo-cell"><div class="shape circle" style="opacity: 0.1;"></div></div>
+          
+          <!-- Row 2 -->
+          <div class="geo-cell"><div class="shape half-left" style="opacity: 0.5;"></div></div>
+          <div class="geo-cell">
+            <div class="shape circle outline" style="opacity: 1;"></div>
+            <div class="shape small-circle" style="opacity: 0.9;"></div>
+          </div>
+          <div class="geo-cell"><div class="shape square" style="opacity: 0.15;"></div></div>
+          <div class="geo-cell"><div class="shape quarter-br" style="opacity: 0.7;"></div></div>
+          
+          <!-- Row 3 -->
+          <div class="geo-cell"><div class="shape small-circle" style="opacity: 0.4;"></div></div>
+          <div class="geo-cell"><div class="shape quarter-bl" style="opacity: 0.6;"></div></div>
+          <div class="geo-cell"><div class="shape half-bottom" style="opacity: 0.8;"></div></div>
+          <div class="geo-cell"><div class="shape circle outline" style="opacity: 0.4;"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container">
+      <div class="section-header">
+        <div class="section-num">01 / BEHAVIOR</div>
+        <h2>Same Prompt. Different Behaviors.</h2>
+      </div>
+      <div class="prompt-block">
+        "I want to create a game and I need help designing a main character for it. Can you walk me through your creative process one step at a time so I can follow without getting lost."
+      </div>
+      
+      <div class="grid-3">
+        <div class="mini-card">
+          <div class="mini-label">ChatGPT <span>Overwhelming</span></div>
+          <div class="quote-box">"Returns a long list of steps all at once, even after prompting to take it one step at a time."</div>
+        </div>
+        <div class="mini-card">
+          <div class="mini-label">Claude <span>Step-by-step</span></div>
+          <div class="quote-box">"Goes through the creative process step-by-step with welcome interactable diagrams."</div>
+        </div>
+        <div class="mini-card">
+          <div class="mini-label">Gemini <span>Forgetful</span></div>
+          <div class="quote-box">"Follows initial steps well, but occasionally forgets the end-goal and starts world-building."</div>
+        </div>
+      </div>
+      
+      <p class="caption">Same task. Different approaches.</p>
+    </section>
+
+    <section class="container">
+      <div class="section-header-flex">
+        <div>
+          <div class="section-num">02 / CONTEXT</div>
+          <h2>Start with what you're trying to do.</h2>
+          <p class="subtitle">Choose a typical design task to see how the models tackled it.</p>
+        </div>
+        <a href="#" class="link-blue">View all tasks →</a>
+      </div>
+      
+      <div class="grid-3">
+        <div class="task-card active" data-task="task1">
+          <h3>Explore Something You Love</h3>
+          <p>Having a natural conversation about a hobby or favorite subject.</p>
+        </div>
+        <div class="task-card" data-task="task2">
+          <h3>Learn Something New</h3>
+          <p>Asking the models to teach an unfamiliar but curious topic.</p>
+        </div>
+        <div class="task-card" data-task="task3">
+          <h3>Design Challenge</h3>
+          <p>Walking through the creative process for a specific design task.</p>
+        </div>
+        <div class="task-card" data-task="task4">
+          <h3>Design Concept</h3>
+          <p>Explaining abstract design theory using concrete examples.</p>
+        </div>
+        <div class="task-card" data-task="task5">
+          <h3>Real Design Problem</h3>
+          <p>Seeking actionable advice for ambiguous real-world constraints.</p>
+        </div>
+        <div class="task-card" data-task="task6">
+          <h3>Tier Comparison</h3>
+          <p>Evaluating paid vs free tier outputs for the exact same prompt.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="container" id="featured-section">
+      <div class="section-header">
+        <div class="section-num">03 / COMPARISON</div>
+        <h2 id="featured-heading">Featured Comparison: Explore Something You Love</h2>
+        <p class="subtitle">A head-to-head look at how different models approach the exact same problem.</p>
+      </div>
+      
+      <div class="grid-3" id="featured-cards-container" style="transition: opacity 0.3s ease;">
+        <div class="feature-card">
+          <span class="model-tag">ChatGPT Co-Pilot</span>
+          <p class="behavior-bold">Feels like an echo chamber that thinks all your ideas are incredible.</p>
+          <p class="strong-for"><strong>Strong for:</strong> Overall conversation.</p>
+          <div class="tags">
+            <span class="tag">Friendly</span>
+            <span class="tag">List-heavy</span>
+            <span class="tag">Overwhelming</span>
+          </div>
+          <div class="quote-box">Generates a long list of steps to follow which can get very overwhelming.</div>
+        </div>
+        <div class="feature-card">
+          <span class="model-tag">Gemini 3 Fast</span>
+          <p class="behavior-bold">Feels like a helpful critic that corrects your direction.</p>
+          <p class="strong-for"><strong>Strong for:</strong> Quality lists & inspiration.</p>
+          <div class="tags">
+            <span class="tag">Helpful</span>
+            <span class="tag">Quality focus</span>
+            <span class="tag">Forgetful</span>
+          </div>
+          <div class="quote-box">Able to critique designs, pointing out facts like "penguins don't live in the North Pole."</div>
+        </div>
+        <div class="feature-card">
+          <span class="model-tag">Claude Sonnet 4.6</span>
+          <p class="behavior-bold">Feels like an incredible conversationalist that uses interactive diagrams.</p>
+          <p class="strong-for"><strong>Strong for:</strong> Visual learners.</p>
+          <div class="tags">
+            <span class="tag">Visual</span>
+            <span class="tag">Step-by-step</span>
+            <span class="tag">Inconsistent</span>
+          </div>
+          <div class="quote-box">Responded well to prompts and didn't return with bulleted prompt suggestions.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container">
+      <div class="section-header">
+        <div class="section-num">04 / THE MODELS</div>
+        <h2>Model Comparison</h2>
+        <p class="subtitle">An honest, observational breakdown of how each model feels to work with.</p>
+      </div>
+      
+      <div class="grid-3">
+        
+        <div class="model-card-detailed">
+          <div class="card-header">
+            <span>MODEL 01</span>
+            <span>RATING 4.1/5</span>
+          </div>
+          <div class="card-body">
+            <div class="card-title-area">
+              <h3 class="card-model-name">ChatGPT Co-Pilot</h3>
+              <span class="card-sub-label">EWU COPILOT</span>
+            </div>
+            <div class="content-area">
+              <span class="area-label">Strong For</span>
+              <p class="area-text">Coming up with ideas for inspiration and overall conversation.</p>
+            </div>
+            <div class="content-area">
+              <span class="area-label">Design Strength</span>
+              <p class="area-text muted">Great if you need suggestions, idea inspirations, and overall design tips. Will even tell you how to create a design.</p>
+            </div>
+            <div class="content-area">
+              <span class="area-label">Limitations</span>
+              <p class="area-text muted">Has a knack for using lists. Very overwhelming. Feels like an echo chamber that just thinks all of my ideas are "the most incredible thing in the world".</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="model-card-detailed">
+          <div class="card-header">
+            <span>MODEL 02</span>
+            <span>RATING 3.4/5</span>
+          </div>
+          <div class="card-body">
+            <div class="card-title-area">
+              <h3 class="card-model-name">Claude Sonnet 4.6</h3>
+              <span class="card-sub-label">FREE TIER</span>
+            </div>
+            <div class="content-area">
+              <span class="area-label">Strong For</span>
+              <p class="area-text">Conversational capabilities. Responded well without returning bulleted suggestions.</p>
+            </div>
+            <div class="content-area">
+              <span class="area-label">Design Strength</span>
+              <p class="area-text muted">A really good option for anyone who prefers visuals and interactable diagrams to learn. Great for a creative process.</p>
+            </div>
+            <div class="content-area">
+              <span class="area-label">Limitations</span>
+              <p class="area-text muted">Not the most money-friendly. Very strict limit on the free model. Explanations can be inconsistent in length.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="model-card-detailed">
+          <div class="card-header">
+            <span>MODEL 03</span>
+            <span>RATING 4.6/5</span>
+          </div>
+          <div class="card-body">
+            <div class="card-title-area">
+              <h3 class="card-model-name">Gemini 3 Fast</h3>
+              <span class="card-sub-label">EWU GOOGLE WORKSPACE</span>
+            </div>
+            <div class="content-area">
+              <span class="area-label">Strong For</span>
+              <p class="area-text">Conversations, ideas, and teaching. Less quantity but better quality lists.</p>
+            </div>
+            <div class="content-area">
+              <span class="area-label">Design Strength</span>
+              <p class="area-text muted">Can critique designs and correct direction. Can show key bound shortcuts. Excellent for ideas.</p>
+            </div>
+            <div class="content-area">
+              <span class="area-label">Limitations</span>
+              <p class="area-text muted">Sometimes forgets you are asking for help as a complete beginner and starts going in a different path entirely.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="model-card-detailed">
+          <div class="card-header">
+            <span>MODEL 04</span>
+            <span>RATING 3.9/5</span>
+          </div>
+          <div class="card-body">
+            <div class="card-title-area">
+              <h3 class="card-model-name">Grok 4.20</h3>
+              <span class="card-sub-label">FREE TIER</span>
+            </div>
+            <div class="content-area">
+              <span class="area-label">Strong For</span>
+              <p class="area-text">Getting something done or having an enthusiastic conversation. Good for visual learners.</p>
+            </div>
+            <div class="content-area">
+              <span class="area-label">Design Strength</span>
+              <p class="area-text muted">Will straight up recommend suggestions of its own if you want that for some inspiration. Uses Reddit/Twitter sources.</p>
+            </div>
+            <div class="content-area">
+              <span class="area-label">Limitations</span>
+              <p class="area-text muted">A little info heavy. Suggests a lot of its own input. Feels like it's leading the design rather than helping you make your own.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="model-card-detailed">
+          <div class="card-header">
+            <span>MODEL 05</span>
+            <span>RATING 1.3/5</span>
+          </div>
+          <div class="card-body">
+            <div class="card-title-area">
+              <h3 class="card-model-name">DeepSeek V3</h3>
+              <span class="card-sub-label">FREE (SIGN-IN REQUIRED)</span>
+            </div>
+            <div class="content-area">
+              <span class="area-label">Strong For</span>
+              <p class="area-text">Normal conversation. Vehemently agrees with you on everything you say.</p>
+            </div>
+            <div class="content-area">
+              <span class="area-label">Design Strength</span>
+              <p class="area-text muted">Similar to ChatGPT with long lists and direct steps, but the quality of feedback is mixed at best.</p>
+            </div>
+            <div class="content-area">
+              <span class="area-label">Limitations</span>
+              <p class="area-text muted">Inconsistent information. Completely disregarded the constraints as if they did not even matter. Not recommended.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="model-card-detailed">
+          <div class="card-header">
+            <span>MODEL 06</span>
+            <span>RATING 3.7/5</span>
+          </div>
+          <div class="card-body">
+            <div class="card-title-area">
+              <h3 class="card-model-name">Llama 4</h3>
+              <span class="card-sub-label">FREE (SIGN-IN REQUIRED)</span>
+            </div>
+            <div class="content-area">
+              <span class="area-label">Strong For</span>
+              <p class="area-text">Step-by-step creative processes. Uses data tables to break up bullet points.</p>
+            </div>
+            <div class="content-area">
+              <span class="area-label">Design Strength</span>
+              <p class="area-text muted">Data tables are a nice break. Good for inspiration and suggestions. Solid option for going through a process.</p>
+            </div>
+            <div class="content-area">
+              <span class="area-label">Limitations</span>
+              <p class="area-text muted">Longer response times. Got one of the conversation topics completely wrong so I had to correct it (Hallucination).</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-flex">
+      <div class="footer-left">
+        <div class="footer-note-group">
+          <p class="footer-note-primary">Based on testing ChatGPT Copilot Auto, Claude Sonnet 4.6, Gemini 3 Fast, Grok 4.20, DeepSeek V3, and Llama 4</p>
+          <p class="footer-note-secondary">April 9&ndash;10, 2026 &middot; Using real student prompts across 5 design tasks</p>
+        </div>
+        <div class="footer-copy">FIELD GUIDE &copy; 2026</div>
+      </div>
+      <div class="footer-right">
+        <div class="footer-logo"></div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const taskData = {
+      task1: {
+        title: "Explore Something You Love",
+        models: [
+          {
+            name: "ChatGPT Co-Pilot",
+            behavior: "Feels like an echo chamber.",
+            strongFor: "Context clues and conversation options.",
+            tags: ["Echo-chamber", "Context-aware", "Friendly"],
+            quote: "There are definitely times when ChatGPT sounds like an echo chamber. You tell it one thing, and at times it will return it back with more info than you gave it."
+          },
+          {
+            name: "Grok 4.20",
+            behavior: "Feels like talking to a massive game enthusiast with a lot of energy.",
+            strongFor: "Enthusiastic conversation.",
+            tags: ["Enthusiastic", "Overwhelming", "Opinionated"],
+            quote: "Having conversations with Grok was like talking to a massive game enthusiast with a lot of energy. A little overwhelming, but in a good way."
+          },
+          {
+            name: "DeepSeek V3",
+            behavior: "Feels like a yes-man that agrees with everything you say.",
+            strongFor: "Normal, list-free conversation.",
+            tags: ["Agreeable", "List-free", "Natural"],
+            quote: "Not even a single bulleted list of options... Surprisingly felt like a real conversation, with the additional 'AI agrees with everything you say'."
+          }
+        ]
+      },
+      task2: {
+        title: "Learn Something New",
+        models: [
+          {
+            name: "ChatGPT Co-Pilot",
+            behavior: "Feels overwhelming for beginners.",
+            strongFor: "Providing extensive lists.",
+            tags: ["Overwhelming", "List-heavy", "Inflexible"],
+            quote: "Even after prompting to make the list more digestible, ChatGPT spat out another, equally as long list of steps."
+          },
+          {
+            name: "Claude Sonnet 4.6",
+            behavior: "Feels like a mentor focusing on philosophy first.",
+            strongFor: "Starting small and simple.",
+            tags: ["Philosophical", "Mentor", "Digestible"],
+            quote: "Started off with the philosophies and some essentials of game design, instead of immediately giving the user directions to do something."
+          },
+          {
+            name: "Grok 4.20",
+            behavior: "Feels like an experienced game developer giving advice.",
+            strongFor: "In-depth recommendations.",
+            tags: ["Experienced", "In-depth", "Roadmap"],
+            quote: "Good recommendations for starting game development, with in-depth info for each option. Actually tries to act like an experienced game developer."
+          }
+        ]
+      },
+      task3: {
+        title: "Design Challenge",
+        models: [
+          {
+            name: "Grok 4.20",
+            behavior: "Feels like a structured planner.",
+            strongFor: "Showing the process before starting.",
+            tags: ["Structured", "Suggestions", "Pitfall-warnings"],
+            quote: "Starts off by showing the structured creative process before the actual process begins. This is pretty helpful because you know what to look for."
+          },
+          {
+            name: "Llama 4",
+            behavior: "Feels like a thoughtful collaborator.",
+            strongFor: "Brief summaries and taking it one step at a time.",
+            tags: ["Step-by-step", "Well-informed", "Summary"],
+            quote: "Instead it starts off with a brief summary of the creative process before continuing one step at a time... provides well-informed reasons for each one."
+          },
+          {
+            name: "DeepSeek V3",
+            behavior: "Feels like filling out a DnD character sheet.",
+            strongFor: "Fast, simple lists.",
+            tags: ["Fast", "Basic", "No-elaboration"],
+            quote: "Proceeds to respond with a 9-step creative process. Not as in-depth as the others. The character design process feels more like a DnD character sheet."
+          }
+        ]
+      },
+      task4: {
+        title: "Design Concept",
+        models: [
+          {
+            name: "Claude Sonnet 4.6",
+            behavior: "Feels like an abstract theorist.",
+            strongFor: "Explaining the 'why'.",
+            tags: ["Informative", "Abstract", "Theory"],
+            quote: "A shorter list, but every point is informative without being overwhelming... Goes more into the theory instead of just telling you what you should and shouldn't do."
+          },
+          {
+            name: "Grok 4.20",
+            behavior: "Feels like a visual lecture article.",
+            strongFor: "Visual learners.",
+            tags: ["Visual", "Lecture", "Photos"],
+            quote: "Actually used photos in its explanation. If you are a visual learner, Grok is a great option. Explanation is organized like a lecture article."
+          },
+          {
+            name: "Llama 4",
+            behavior: "Feels like a data analyst.",
+            strongFor: "Comparing examples.",
+            tags: ["Data-tables", "Comparison", "Basic"],
+            quote: "The tables are a nice touch, it compares examples without putting them on a bulleted list."
+          }
+        ]
+      },
+      task5: {
+        title: "Real Design Problem",
+        models: [
+          {
+            name: "ChatGPT Co-Pilot",
+            behavior: "Feels like an idea generator.",
+            strongFor: "Actionable advice and inspiration.",
+            tags: ["Actionable", "Inspiration", "Lists"],
+            quote: "This is where I can appreciate the lists... list of ideas that I can pick and choose. ChatGPT does give ideas and actionable advice to bring said idea into fruition."
+          },
+          {
+            name: "Gemini 3 Fast",
+            behavior: "Feels like a helpful critic that points out facts.",
+            strongFor: "Correcting direction.",
+            tags: ["Critical", "Helpful", "Shortcuts"],
+            quote: "It actually had a contradiction! This is huge! Gemini corrected me with a genuine fact, instead of blindly agreeing to everything (e.g. penguins don't live in the North Pole)."
+          },
+          {
+            name: "DeepSeek V3",
+            behavior: "Feels like a cheat trying to find loopholes.",
+            strongFor: "Nothing, completely disregarded constraints.",
+            tags: ["Disregards-rules", "Loopholes", "Unhelpful"],
+            quote: "Completely disregarded the constraints. Encourages to use a loophole around the constraint (e.g. can't type in InDesign, just type it in Illustrator and bring it over)."
+          }
+        ]
+      },
+      task6: {
+        title: "Tier Comparison",
+        models: [
+          {
+            name: "ChatGPT 5.4 Think Deeper",
+            behavior: "Moves into exhaustive, multi-layered planning.",
+            strongFor: "Absurdly long roadmaps.",
+            tags: ["Exhaustive", "Thorough", "Extreme-detail"],
+            quote: "Oh my god. Absurdly long roadmap with even more steps that also have steps inside and incredibly thorough reasoning and examples."
+          },
+          {
+            name: "Co-Pilot Think Deeper",
+            behavior: "Capable reasoning engine that adds educational elements.",
+            strongFor: "Reasoning and interactive assignments.",
+            tags: ["Reasoning", "Interactive", "High-quality"],
+            quote: "Quality is higher than the quick responses. More info and reasoning behind them... Added a final assignment."
+          },
+          {
+            name: "ChatGPT 5.2 Think Deeper",
+            behavior: "Transitions from simple bulleted lists to comprehensive instructional methods.",
+            strongFor: "Practical tasks and methods.",
+            tags: ["Comprehensive", "Instructional", "Helpful"],
+            quote: "Quality is higher than the quick responses. Added a helpful method and a final assignment."
+          }
+        ]
+      }
+    };
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const taskCards = document.querySelectorAll('.task-card');
+      const featuredContainer = document.getElementById('featured-cards-container');
+      const featuredHeading = document.getElementById('featured-heading');
+
+      taskCards.forEach(card => {
+        card.addEventListener('click', () => {
+          // Remove active class from all
+          taskCards.forEach(c => c.classList.remove('active'));
+          // Add active class to clicked
+          card.classList.add('active');
+
+          const taskId = card.getAttribute('data-task');
+          const data = taskData[taskId];
+
+          if (data) {
+            // Fade out
+            featuredContainer.style.opacity = 0;
+            
+            setTimeout(() => {
+              // Update content
+              featuredHeading.innerText = `Featured Comparison: ${data.title}`;
+              
+              let newHTML = '';
+              data.models.forEach(model => {
+                const tagsHTML = model.tags.map(tag => `<span class="tag">${tag}</span>`).join('');
+                newHTML += `
+                  <div class="feature-card">
+                    <span class="model-tag">${model.name}</span>
+                    <p class="behavior-bold">${model.behavior}</p>
+                    <p class="strong-for"><strong>Strong for:</strong> ${model.strongFor}</p>
+                    <div class="tags">
+                      ${tagsHTML}
+                    </div>
+                    <div class="quote-box">${model.quote}</div>
+                  </div>
+                `;
+              });
+              
+              featuredContainer.innerHTML = newHTML;
+              
+              // Fade in
+              featuredContainer.style.opacity = 1;
+            }, 300); // match CSS transition duration
+          }
+        });
+      });
+      
+      // Initialize the first task data to match HTML
+      const firstTask = taskCards[0];
+      if(firstTask) {
+         firstTask.click();
+      }
+    });
+  </script>
+</body>
+</html>
